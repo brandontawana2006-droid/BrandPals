@@ -99,5 +99,16 @@
 <footer id="siteFooter">Branwayne70 edit</footer>
 <script src="./config.js"></script>
 <script src="./app.js"></script>
-</body>
+<div style="margin-top:14px">
+<p style="margin:4px 0;font-size:13px">Choose Your Colour:</p>
+<button onclick="setTheme('blackblue')" style="background:#061a33;color:#fff;border:2px solid #38bdf8;padding:8px 12px;border-radius:999px">Black + Blue</button>
+<button onclick="setTheme('blue')" style="background:#2563eb;color:#fff;border:0;padding:8px 12px;border-radius:999px">Blue</button>
+<button onclick="setTheme('black')" style="background:#000;color:#fff;border:1px solid #555;padding:8px 12px;border-radius:999px">Black</button>
+<button onclick="setTheme('purple')" style="background:#7c3aed;color:#fff;border:0;padding:8px 12px;border-radius:999px">Purple</button>
+<button onclick="setTheme('green')" style="background:#059669;color:#fff;border:0;padding:8px 12px;border-radius:999px">Green</button>
+<button onclick="setTheme('red')" style="background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:999px">Red</button>
+<br><br>
+<label style="font-size:13px">Pick ANY colour: <input type="color" id="customColor" value="#2563eb" onchange="setCustomColor(this.value)" style="width:50px;height:35px;padding:0"></label>
+</div>
+  </body>
   </html>
