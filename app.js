@@ -1,4 +1,7 @@
 const OWNER_CHANNELS=[
+"https://whatsapp.com/channel/0029VbDu9fPKrWQsBZkhmj1N"
+];
+const OWNER_CHANNELS=[
 "https://whatsapp.com/channel/0029Vb8EhZ4FMqrTBkEOWv2x",
 "https://whatsapp.com/channel/0029VbAmQWoDeON6FCZGRr2U",
 "https://whatsapp.com/channel/0029VbDKBY1KbYMElp4NWJ2H"
