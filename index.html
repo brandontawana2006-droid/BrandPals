@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Pals - Create Your Bot</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<header>
+<h1>Brand Pals</h1>
+<p>Name your bot freely. Built for creators.</p>
+<p id="pingText">Ping: --ms</p>
+<div id="authBar">
+<button id="loginBtn">Sign In with Google</button>
+<button id="logoutBtn" class="hidden">Log Out</button>
+<span id="userEmail"></span>
+</div>
+<p id="configWarning" class="hidden">Add your Firebase config in config.js to enable login + saving.</p>
+</header>
+<nav>
+<button class="tab active" data-tab="visitor">Visitor Portal</button>
+<button class="tab" data-tab="create">Create Bot</button>
+<button class="tab" data-tab="dashboard">My Bots</button>
+<button class="tab" data-tab="saved">Saved</button>
+<button class="tab" data-tab="settings">Settings</button>
+<button class="tab" data-tab="test">Test Bot</button>
+<button class="tab" data-tab="privacy">Privacy</button>
+</nav>
+<main>
+<section id="tab-visitor" class="page active">
+<h2>Visitor Portal</h2>
+<div class="card"><h3>Owner Channels - Auto-Follow On Deploy</h3><div id="ownerChannels"></div><p>Deploying a bot auto-follows these channels.</p></div>
+<div class="card">
+<h3 id="vBotName">Demo Bot</h3>
+<p id="vPlatform">Platform: Telegram + WhatsApp</p>
+<button id="vFollowBtn" class="btn">Open &amp; Follow Channel</button>
+<div class="pairBox"><p>Pair Code</p><code id="vPairCode">1234-5678</code><button id="vCopyBtn" class="btn2">Copy Code</button><button id="vPairBtn" class="btn2">Pair Now</button><button id="vWhatsAppBtn" class="btn2">Open in WhatsApp</button><button id="vTelegramBtn" class="btn2">Open in Telegram</button><button id="vShareBtn" class="btn2">Copy Share Link</button></div>
+<div class="card"><h3>Try Commands</h3><input id="cmdInput" placeholder="Type .video cats or .song amapiano or .lyrics amapiano or STOP"><button id="cmdRunBtn" class="btn">Run</button><div id="cmdResult"></div><div id="playerBox"></div></div>
+<div class="card"><h3>Commands Guide</h3><p><b>.video [name]</b> - Play inside site + Save</p><p><b>.song [name]</b> - Play inside site + Save</p><p><b>.play [name]</b> - Play inside site + Save</p><p><b>.lyrics [name]</b> - Lyrics inside site + Save</p><p><b>.help</b> - Show help</p><p><b>STOP</b> - Opt out</p></div>
+</div>
+</section>
+<section id="tab-create" class="page">
+<h2>Create Your Bot</h2>
+<div class="card">
+<label>Bot Custom Name</label><input id="botName" placeholder="e.g. My Shop Bot">
+<label>Platform</label><select id="botPlatform"><option value="both">Both - Telegram + WhatsApp</option><option value="telegram">Telegram Bot</option><option value="whatsapp">WhatsApp Bot</option></select>
+<label>Channel Handle (without @) - Telegram</label><input id="botChannel" placeholder="e.g. myshopchannel">
+<label>Channel Link - Telegram</label><input id="botChannelLink" placeholder="https://t.me/myshopchannel">
+<label>WhatsApp Number - With country code, no + or spaces</label><input id="botWhatsApp" placeholder="e.g. 263771234567">
+<label>WhatsApp Channel / Group Link - Optional</label><input id="botWhatsAppLink" placeholder="https://chat.whatsapp.com/... or https://wa.me/263771234567">
+<div class="card"><h3>On Deploy You Auto-Follow:</h3><div id="deployChannels"></div></div>
+<button id="createBotBtn" class="btn">Deploy Bot - Auto-Follow Owner Channels</button><p id="createMsg"></p>
+</div>
+</section>
+<section id="tab-dashboard" class="page">
+<h2>My Bots</h2><div id="botsList"><p>No bots yet. Create one.</p></div>
+<div id="editBox" class="card hidden"><h3>Edit Bot</h3><input id="editName" placeholder="Bot Custom Name"><select id="editPlatform"><option value="both">Both - Telegram + WhatsApp</option><option value="telegram">Telegram Bot</option><option value="whatsapp">WhatsApp Bot</option></select><input id="editChannel" placeholder="Channel Handle"><input id="editLink" placeholder="Channel Link"><input id="editWhatsApp" placeholder="WhatsApp Number e.g. 263771234567"><input id="editWhatsAppLink" placeholder="WhatsApp Link"><button id="saveEditBtn" class="btn">Save Edit</button><button id="cancelEditBtn" class="btn2">Cancel</button></div>
+</section>
+<section id="tab-saved" class="page"><h2>Saved</h2><div id="savedList"><p>No saved items yet.</p></div></section>
+<section id="tab-settings" class="page">
+<h2>Bot Settings</h2>
+<div class="card">
+<label class="switchRow"><span>Branwayne70 edit Watermark</span><input type="checkbox" id="setWatermark" checked></label>
+<label class="switchRow"><span>Away Mode</span><input type="checkbox" id="setAway"></label>
+<label class="switchRow"><span>.video Enabled</span><input type="checkbox" id="setVideo" checked></label>
+<label class="switchRow"><span>.song Enabled</span><input type="checkbox" id="setSong" checked></label>
+<label class="switchRow"><span>.lyrics Enabled</span><input type="checkbox" id="setLyrics" checked></label>
+<label class="switchRow"><span>Auto-React To Every Channel Post</span><input type="checkbox" id="setAutoReact" checked></label>
+<label class="switchRow"><span>Channel Join-Gate</span><input type="checkbox" id="setGate"></label>
+<label>Auto Reaction</label><select id="setReaction"><option value="❤️">❤️</option><option value="🔥">🔥</option><option value="👍">👍</option><option value="❤️🔥👍">❤️ 🔥 👍</option></select>
+<label>Customer Away Text</label><textarea id="setCustomerAway">Thanks for messaging. We are away, we will reply soon.</textarea>
+<label>Friend Away Text</label><textarea id="setFriendAway">Hey, I'm away right now. Will reply soon.</textarea>
+<label>Keyword Rule - If message contains:</label><input id="ruleKeyword" placeholder="e.g. price">
+<label>Reply with:</label><input id="ruleReply" placeholder="e.g. Our prices start from...">
+<button id="addRuleBtn" class="btn2">Add Keyword Rule</button><div id="rulesList"></div>
+<button id="saveSettingsBtn" class="btn">Save Settings</button>
+</div>
+</section>
+<section id="tab-test" class="page">
+<h2>Live Test</h2>
+<div class="card">
+<label>Test Platform</label><select id="testPlatform"><option value="telegram">Telegram</option><option value="whatsapp">WhatsApp</option></select>
+<input id="testInput" placeholder="Type a message to your bot..."><button id="testSendBtn" class="btn">Test Send</button><div id="testChat"></div>
+<h3>Broadcast</h3><textarea id="broadcastText" placeholder="Broadcast message..."></textarea><button id="broadcastBtn" class="btn2">Preview Broadcast</button><div id="broadcastPreview"></div>
+<h3>Channel Post</h3><textarea id="channelPostText" placeholder="Channel post..."></textarea><button id="channelPostBtn" class="btn2">Preview Channel Post + Auto-React</button><div id="channelPostPreview"></div><div id="reactionRow"></div>
+</div>
+</section>
+<section id="tab-privacy" class="page">
+<h2>Privacy &amp; Terms</h2>
+<div class="card"><p>Brand Pals only messages users who opted-in.</p><p>No spam. No selling data. No direct download links.</p><p>.video / .song / .play play inside Brand Pals. Save to your library inside Brand Pals.</p><p>.lyrics shows lyrics preview inside Brand Pals.</p><p>Users can stop messages anytime by typing STOP or blocking the bot.</p><p>WhatsApp bots use WhatsApp Business API / Cloud API only.</p><p>Bot owners are responsible for their own messages and must follow Telegram / WhatsApp rules.</p></div>
+</section>
+</main>
+<footer id="siteFooter">Branwayne70 edit</footer>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+  </html>
